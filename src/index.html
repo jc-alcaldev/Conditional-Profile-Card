@@ -1,89 +1,81 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello Rigo with Vanilla.js</title>
-    <link
-      rel="stylesheet"
-      href="https://use.fontawesome.com/releases/v5.2.0/css/all.css"
-      integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ"
-      crossorigin="anonymous"
-    />
-    <link rel="shortcut icon" href="./assets/img/4geeks.ico" />
-  </head>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Perfil con Controlador Dinámico</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLMD5VpMh5qL+iN+f6/c/o3A6Fw1f2xN6k9/t3b+p2/A6t4W/w2/j9/N8/v5F7/m1w==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style/index.css"> 
+</head>
+<body>
+    <video autoplay muted loop id="background-video">
+        <source src="video/background.mp4" type="video/mp4">
+        Tu navegador no soporta videos HTML5.
+    </video>
+     <div class="content-wrapper">
+        <div class="control-panel">
+        
+        <div class="form-group">
+            <label for="inputName">Nombre:</label>
+            <input type="text" id="inputName" value="Juan Carlos" oninput="updateProfile()">
+        </div>
+        <div class="form-group">
+            <label for="inputApellido">Apellido:</label>
+            <input type="text" id="inputApellido" value="Alcalde Vasquez" oninput="updateProfile()">
+        </div>
+        
+        <div class="form-group">
+            <label for="inputRedesSociales">Redes Sociales:</label>
+              <select id="inputRedesSociales" onchange="updateProfile()">
+                  <option value="Instagram : jc.alcaldev">Intagram: jc.alcaldev</option>
+                  <option value="LinkedIn: Juan Carlos Alcalde Vasquez">LinkedIn: Juan Carlos Alcalde Vasquez</option>
+                  <option value="Github:  jc-alcaldev">Github: jc-alcaldev</option>
+              </select>
+        </div>
+        <div class="form-group">
+            <label for="inputLocation">Ubicación:</label>
+            <input type="text" id="inputLocation" value="Madrid, España" oninput="updateProfile()">
+        </div>
 
-  <body>
-    <ul class="filters">
-      <li>
-        <label>Include Cover</label>
-        <select class="picker" for="includeCover">
-          <option value="">Include Cover</option>
-          <option value="true">True</option>
-          <option value="false">False</option>
-        </select>
-      </li>
-      <li>
-        <label>Name</label>
-        <input class="picker" for="name" type="text" />
-      </li>
-      <li>
-        <label>Last Name</label>
-        <input class="picker" for="lastname" type="text" />
-      </li>
-      <li>
-        <label>S.M. Position</label>
-        <select class="picker" for="socialMediaPosition">
-          <option value="position-right">Right</option>
-          <option value="position-left">Left</option>
-        </select>
-      </li>
-      <li>
-        <label>Twitter</label>
-        <input class="picker" for="twitter" type="text" />
-      </li>
-      <li>
-        <label>Github</label>
-        <input class="picker" for="github" type="text" />
-      </li>
-      <li>
-        <label>LinkedIn</label>
-        <input class="picker" for="linkedin" type="text" />
-      </li>
-      <li>
-        <label>Instagram</label>
-        <input class="picker" for="instagram" type="text" />
-      </li>
-      <li>
-        <label>Role</label>
-        <select class="picker" for="role" placeholder="Choose:">
-          <option value="Web Developer">Web Developer</option>
-          <option value="Floor Planner">Floor Planner</option>
-          <option value="Technical Writter">Technical Writter</option>
-        </select>
-      </li>
-      <li>
-        <label>City</label>
-        <select class="picker" for="city">
-          <option value="Miami">Miami</option>
-          <option value="Munich">Munich</option>
-          <option value="Caracas">Caracas</option>
-          <option value="Toronto">Toronto</option>
-        </select>
-      </li>
-      <li>
-        <label>Country</label>
-        <select class="picker" for="country">
-          <option value="USA">USA</option>
-          <option value="Germany">Germany</option>
-          <option value="Canada">Canada</option>
-          <option value="Venezuela">Venezuela</option>
-        </select>
-      </li>
-    </ul>
-    <div id="widget_content"></div>
-
-    <!-- do not remove this bundle.js tag -->
-    <script type="text/javascript" src="./bundle.js"></script>
+        <div class="form-group">
+            <label for="inputStatus">Estado (Color):</label>
+            <select id="inputStatus" onchange="updateProfile()">
+                <option value="online">Online (Verde)</option>
+                <option value="offline">Offline (Rojo)</option>
+                <option value="busy">Ocupado (Azul)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="inputButtonText">Texto del Botón:</label>
+            <input type="text" id="inputButtonText" value="Ver Rutina" oninput="updateProfile()">
+        </div>
+        </div> 
+        <div class="profile-card">
+        <div class="header green-bg" id="cardHeader">
+            <img 
+                src="https://randomuser.me/api/portraits/men/32.jpg" 
+                alt="Foto de Perfil Genérica" 
+                class="avatar"
+            >
+            <h2 class="name" id="profileName">Juan Carlos</h2>
+            <p class="name" id="profileApellido">Alcalde Vasquez</p>
+            <p class="status" id="statusText">ONLINE</p>
+        </div>
+        <div class="content">
+            <div class="info">
+                <p><strong>Ubicación:</strong> <span id="profileLocation">Madrid, España</span></p>
+                <p><strong>Redes:</strong> <span id="profileRedes">Instagram : jc.alcaldev</span></p>
+                <p><strong>Edad:</strong> 30 años</p>
+                <p><strong>Nivel:</strong> Avanzado</p>
+            </div>
+            <button class="action-button green-btn" id="profileButton">
+                Ver Rutina
+            </button>
+        </div>
+        </div> 
+     </div>
+   
+    <script src="js/index.js" defer></script> 
   </body>
 </html>

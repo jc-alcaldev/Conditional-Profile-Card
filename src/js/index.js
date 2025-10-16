@@ -1,92 +1,52 @@
-import "../style/index.scss";
 
-/**
- *  EDIT ONLY INSIDE THIS RENDER FUNCTION
- *  This function is called every time the user changes types or changes any input
- * 
-    {
-        includeCover: true, // if includeCover is true the algorithm should
-        background: "https://images.unsplash.com/photo-1511974035430-5de47d3b95da", // this is the url of the image that will used as background for the profile cover
-        avatarURL: "https://randomuser.me/api/portraits/women/42.jpg", // this is the url for the profile avatar
-        socialMediaPosition: "left", // social media bar position (left or right)
-        
-        twitter: null, // social media usernames
-        github: "alesanchezr",
-        linkedin: null,
-        instagram: null,
+// --- index.js ---
 
-        name: null,
-        lastname: null,
-        role: null,
-        country: null,
-        city: null
-    }
- */
-function render(variables = {}) {
-  console.log("These are the current variables: ", variables); //print on the console
-  // here we ask the logical questions to make decisions on how to build the html
-  // if includeCover==false then we reset the cover code without the <img> tag to make the cover transparent.
-  let cover = `<div class="cover"><img src="${variables.background}" /></div>`;
-  if (variables.includeCover == false) cover = "<div class='cover'></div>";
+// 1. Mapeo de colores
+const colorMap = {
+    online: { bg: 'green-bg', btn: 'green-btn', text: 'ONLINE' },
+    offline: { bg: 'red-bg', btn: 'red-btn', text: 'OFFLINE' },
+    busy: { bg: 'blue-bg', btn: 'blue-btn', text: 'OCUPADO' }
+};
 
-  // reset the website body with the new html output
-  document.querySelector("#widget_content").innerHTML = `<div class="widget">
-            ${cover}
-          <img src="${variables.avatarURL}" class="photo" />
-          <h1 class="placeholder"Nombre:">${variables.name} ${variables.lastname}</h1>
-          <h2>${variables.role}</h2>
-          <h3>${variables.city} ${variables.country}</h3>
+// 2. Función principal que se ejecuta al cambiar el formulario (Relación 3)
+function updateProfile() {
+    // A. Obtener valores (interacción con el DOM del index.html)
+    const name = document.getElementById('inputName').value;
+    const apellido = document.getElementById('inputApellido').value;
+    const redes = document.getElementById('inputRedesSociales').value;
+    const location = document.getElementById('inputLocation').value;
+    const statusKey = document.getElementById('inputStatus').value;
+    const buttonText = document.getElementById('inputButtonText').value;
 
-          <ul class="${variables.socialMediaPosition}">
-            <li><a href="${variables.twitter}"><i class="fa fa-twitter"></i></a></li>
-            <li><a href="${variables.github}"><i class="fa fa-github"></i></a></li>
-            <li><a href="${variables.linkedin}"><i class="fa fa-linkedin"></i></a></li>
-            <li><a href="${variables.instagram}"><i class="fa fa-instagram"></i></a></li>
-          </ul>
-        </div>
-    `;
+    // B. Obtener referencias
+    const cardHeader = document.getElementById('cardHeader');
+    const profileName = document.getElementById('profileName');
+    const profileApellido = document.getElementById('profileApellido');
+    const profileRedes = document.getElementById('profileRedes');
+    const profileLocation = document.getElementById('profileLocation');
+    const statusText = document.getElementById('statusText');
+    const profileButton = document.getElementById('profileButton');
+
+    // C. Aplicar los cambios de texto
+    profileName.textContent = name;
+    profileApellido.textContent = apellido;
+    profileRedes.textContent = redes;
+    profileLocation.textContent = location;
+    profileButton.textContent = buttonText;
+
+    // D. Aplicar los cambios condicionales (Color y Estado)
+    const statusData = colorMap[statusKey];
+    
+    // Limpiar clases (las clases vienen del style.css)
+    cardHeader.classList.remove('green-bg', 'red-bg', 'blue-bg');
+    profileButton.classList.remove('green-btn', 'red-btn', 'blue-btn');
+
+    // Aplicar nuevas clases
+    cardHeader.classList.add(statusData.bg);
+    profileButton.classList.add(statusData.btn);
+    statusText.textContent = statusData.text;
 }
 
-/**
- * Don't change any of the lines below, here is where we do the logic for the dropdowns
- */
-window.onload = function() {
-  window.variables = {
-    // if includeCover is true the algorithm should
-    includeCover: true,
-    // this is the url of the image that will used as background for the profile cover
-    background: "https://images.unsplash.com/photo-1511974035430-5de47d3b95da",
-    // this is the url for the profile avatar
-    avatarURL: "https://randomuser.me/api/portraits/women/42.jpg",
-    // social media bar position (left or right)
-    socialMediaPosition: "position-left",
-    // social media usernames
-    twitter: "",
-    github: "alesanchezr",
-    linkedin: "",
-    instagram: "",
-    name: "Name-",
-    lastname: "LastName:",
-    role: "Role:",
-    country: "Country",
-    city: "City-"
-  };
-  render(window.variables); //render the card for the first time
-
-  document.querySelectorAll(".picker").forEach(function(elm) {
-    elm.addEventListener("change", function(e) {
-      // <- add a listener to every input
-      const attribute = e.target.getAttribute("for"); // when any input changes, collect the value
-      let values = {};
-      values[attribute] =
-        this.value == "" || this.value == "null"
-          ? null
-          : this.value == "true"
-          ? true
-          : this.value == "false"
-          ? false
-          : this.value;
-      render(Object.assign(window.variables, values)); // render again the card with new valus
-    });
-  });
-};
+// Inicializar la tarjeta al cargar la página (Relación 4: Ejecución)
+// El script se ejecutará después de que el DOM esté listo gracias al 'defer' en el HTML.
+document.addEventListener('DOMContentLoaded', updateProfile);

@@ -1,0 +1,182 @@
+@charset "UTF-8";
+/* --- 1. MODIFICACIONES CLAVE PARA PANTALLA COMPLETA Y LAYOUT --- */
+html, body {
+  height: 100%; /* Asegura que HTML y BODY ocupen toda la altura del viewport */
+  margin: 0;
+  overflow: hidden; /* Evita barras de desplazamiento si el video es un poco más grande */
+}
+
+body {
+  font-family: sans-serif;
+  background-color: #f0f0f0;
+  padding: 0; /* Pequeño padding general */
+  box-sizing: border-box; /* Incluye padding en el alto total */
+  position: relative;
+}
+
+/* --- 2. ESTILO DEL VIDEO DE FONDO --- */
+#background-video {
+  position: fixed; /* Ocupa toda la pantalla y permanece fijo al scroll */
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: -100; /* Lo envía al fondo, detrás de todo lo demás */
+  background-size: cover;
+  background-color: #000; /* Color de fallback si el video no carga */
+  /* Opcional: Para oscurecer el video y que el texto sea más legible */
+  /* filter: brightness(0.6); */
+}
+
+/* --- 3. ESTILO DEL CONTENEDOR DE CONTENIDO PARA FLOTAR SOBRE EL VIDEO --- */
+.content-wrapper {
+  position: relative; /* Para que el z-index de los hijos funcione correctamente */
+  z-index: 1; /* Asegura que el contenido esté por encima del video */
+  width: 100%; /* Ocupa todo el ancho */
+  height: 100%; /* Ocupa toda la altura */
+  display: flex; /* Mantiene la distribución de tus elementos (formulario y tarjeta) */
+  flex-direction: column;
+  align-items: center;
+  padding: 20px; /* Vuelve a añadir el padding aquí */
+  box-sizing: border-box;
+  /* Opcional: Fondo semitransparente para legibilidad si el video es muy claro/cargado */
+  /* background-color: rgba(255, 255, 255, 0.2); */
+}
+
+/* --- ESTILOS DEL PANEL DE CONTROL (SUPERIOR) --- */
+.control-panel {
+  background-color: rgba(255, 255, 255, 0.8); /* Fondo blanco semitransparente */
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+  width: 650px; /* Mantenemos el ancho para dos columnas */
+  /* Distribución Horizontal (Flexbox) */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  /* Nueva propiedad para forzar a la tarjeta a estar debajo */
+  order: 1;
+}
+
+/* --- ESTILOS DE LA TARJETA (INFERIOR/CENTRO) --- */
+.profile-card {
+  background-color: rgba(255, 255, 255, 0.55); /* Fondo blanco casi opaco */
+  width: 350px;
+  border-radius: 30px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  text-align: center;
+  /* 1. AGREGAR TRANSICIÓN SUAVE a la sombra y la posición */
+  transition: all 0.3s ease-in-out;
+  /* Nueva propiedad para forzar la tarjeta a estar debajo del formulario */
+  order: 2;
+}
+
+/* --- NUEVA REGLA: EFECTO AL PASAR EL RATÓN (:hover) --- */
+.profile-card:hover {
+  /* 2. EFECTO DE ELEVACIÓN (Sombra más grande y oscura) */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  /* 3. LEVANTAMIENTO (Mover 5 píxeles hacia arriba) */
+  transform: translateY(-15px);
+  /* 4. Opcional: Aumentar el brillo (si usaras color de fondo) */
+  /* filter: brightness(1.05); */
+}
+
+/* --- 2. RESTO DE ESTILOS DE ELEMENTOS (SIN CAMBIOS DE LAYOUT) --- */
+.form-group {
+  width: 48%;
+  margin-bottom: 20px;
+}
+
+.control-panel label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #333;
+}
+
+.control-panel input[type=text],
+.control-panel select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.header {
+  padding: 40px 0;
+  color: white;
+  transition: background-color 0.5s ease;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 80%;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border: 4px solid white;
+  margin-bottom: 10px;
+}
+
+.name {
+  margin: 0;
+  font-size: 1.5em;
+}
+
+.status {
+  font-weight: 300;
+  margin-top: 10px;
+}
+
+.content {
+  padding: 30px;
+  background-color: rgba(255, 255, 255, 0.75);
+}
+
+.info p {
+  margin: 5px 0;
+  color: #0a0a0a;
+  font-size: 0.9em;
+}
+
+.action-button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  color: white;
+  transition: background-color 0.5s ease;
+}
+
+/* Definición de colores para el estado */
+.green-bg {
+  background-color: #28a745;
+}
+
+.red-bg {
+  background-color: #dc3545;
+}
+
+.blue-bg {
+  background-color: #007bff;
+}
+
+.green-btn {
+  background-color: #28a745;
+}
+
+.red-btn {
+  background-color: #dc3545;
+}
+
+.blue-btn {
+  background-color: #007bff;
+}/*# sourceMappingURL=index.css.map */
